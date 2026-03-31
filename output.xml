@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.9.6 on darwin)" generated="2026-03-31T11:34:30.905631" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/akjames/Documents/Repos/robot-reqres/tests">
+<suite id="s1-s1" name="usersTest" source="/Users/akjames/Documents/Repos/robot-reqres/tests/usersTest.robot">
+<kw name="Create Session For Reqres" owner="keywords" type="SETUP">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.011764" level="INFO">${headers} = {'x-api-key': 'reqres_876f5b3d42df4fdea303da8c1f3882b9'}</msg>
+<var>${headers}</var>
+<arg>x-api-key=${API_KEY}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.011418" elapsed="0.000370"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-03-31T11:34:31.012040" level="INFO">Creating Session using : alias=reqres, url=https://reqres.in, headers={'x-api-key': 'reqres_876f5b3d42df4fdea303da8c1f3882b9'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>reqres</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${headers}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-03-31T11:34:31.011866" elapsed="0.000281"/>
+</kw>
+<status status="PASS" start="2026-03-31T11:34:31.011068" elapsed="0.001124"/>
+</kw>
+<test id="s1-s1-t1" name="Create User With Valid Data" line="11">
+<kw name="Create User" owner="keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.012917" level="INFO">${body} = {'name': 'morpheus', 'job': 'leader'}</msg>
+<var>${body}</var>
+<arg>name=${name}</arg>
+<arg>job=${job}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.012700" elapsed="0.000232"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-03-31T11:34:31.262312" level="INFO">POST Request : url=https://reqres.in/api/users 
+ path_url=/api/users 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'reqres_876f5b3d42df4fdea303da8c1f3882b9', 'Content-Length': '37', 'Content-Type': 'application/json'} 
+ body=b'{"name": "morpheus", "job": "leader"}' 
+ </msg>
+<msg time="2026-03-31T11:34:31.262475" level="INFO">POST Response : url=https://reqres.in/api/users 
+ status=201, reason=Created 
+ headers={'Date': 'Tue, 31 Mar 2026 06:04:31 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '465', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Etag': 'W/"1d1-eaDXBB9nboqVl0Lieo8Oo18/Gxc"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Origin-Agent-Cluster': '?1', 'Ratelimit-Limit': '20', 'Ratelimit-Policy': '20;w=60', 'Ratelimit-Remaining': '18', 'Ratelimit-Reset': '45', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SsDBbql%2By0JlZS5C0bRG%2BltAEhpthdFLlGb5qzCHyMU%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1774937071"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=SsDBbql%2By0JlZS5C0bRG%2BltAEhpthdFLlGb5qzCHyMU%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1774937071"', 'Server': 'cloudflare', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Dns-Prefetch-Control': 'off', 'X-Download-Options': 'noopen', 'X-Frame-Options': 'DENY', 'X-Permitted-Cross-Domain-Policies': 'none', 'X-Powered-By': 'ReqRes.in - Deploy backends in 30 seconds', 'X-Ratelimit-Limit': '250', 'X-Ratelimit-Remaining': '245', 'X-Ratelimit-Reset': '1775001600', 'X-Reqres-Docs': 'https://reqres.in', 'X-Reqres-Message': 'This API is powered by ReqRes. Deploy your own backend in 30 seconds!', 'X-Reqres-Templates': 'https://app.reqres.in/templates', 'X-Reqres-Tip': 'Add real user auth to your app with magic codes - reqres.in/docs', 'X-Reqres-Trial': 'true', 'X-Reqres-Trial-Days-Remaining': '14', 'X-Reqres-Trial-Expires': '2026-04-14T06:02:08.462Z', 'X-Reqres-Upgrade': 'https://app.reqres.in/upgrade', 'X-Request-Id': '43df6061-88bf-ec96-b358-339612491bb7', 'X-Robots-Tag': 'noindex, nofollow', 'X-Xss-Protection': '0', 'cf-cache-status': 'DYNAMIC', 'CF-RAY': '9e4d28361f8ecb77-BLR'} 
+ body={"name":"morpheus","job":"leader","id":"697","createdAt":"2026-03-31T06:04:31.172Z","_meta":{"powered_by":"ReqRes","docs_url":"https://app.reqres.in/documentation","upgrade_url":"https://app.reqres.in/upgrade","example_url":"https://app.reqres.in/examples/notes-app","variant":"v1_b","message":"Need more than fake data? Projects give you real CRUD + auth in minutes.","cta":{"label":"Get started","url":"https://app.reqres.in/upgrade"},"context":"legacy_success"}} 
+ </msg>
+<msg time="2026-03-31T11:34:31.262654" level="INFO">${response} = &lt;Response [201]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>${USERS_ENDPOINT}</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.012996" elapsed="0.249684"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-03-31T11:34:31.262756" elapsed="0.000053"/>
+</return>
+<msg time="2026-03-31T11:34:31.262935" level="INFO">${response} = &lt;Response [201]&gt;</msg>
+<var>${response}</var>
+<arg>${CREATE_USER_NAME}</arg>
+<arg>${CREATE_USER_JOB}</arg>
+<status status="PASS" start="2026-03-31T11:34:31.012507" elapsed="0.250447"/>
+</kw>
+<kw name="Response Status Should Be" owner="keywords">
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.264140" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.263560" elapsed="0.000637"/>
+</kw>
+<arg>${response}</arg>
+<arg>${STATUS_CREATED}</arg>
+<status status="PASS" start="2026-03-31T11:34:31.263254" elapsed="0.000990"/>
+</kw>
+<kw name="Response Body Value Should Be" owner="keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.265129" level="INFO">${json} = {'name': 'morpheus', 'job': 'leader', 'id': '697', 'createdAt': '2026-03-31T06:04:31.172Z', '_meta': {'powered_by': 'ReqRes', 'docs_url': 'https://app.reqres.in/documentation', 'upgrade_url': 'https:/...</msg>
+<var>${json}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.264641" elapsed="0.000510"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${json}[${key}]</arg>
+<arg>${expected_value}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.265224" elapsed="0.000231"/>
+</kw>
+<arg>${response}</arg>
+<arg>name</arg>
+<arg>${CREATE_USER_NAME}</arg>
+<status status="PASS" start="2026-03-31T11:34:31.264397" elapsed="0.001102"/>
+</kw>
+<kw name="Response Body Value Should Be" owner="keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.266313" level="INFO">${json} = {'name': 'morpheus', 'job': 'leader', 'id': '697', 'createdAt': '2026-03-31T06:04:31.172Z', '_meta': {'powered_by': 'ReqRes', 'docs_url': 'https://app.reqres.in/documentation', 'upgrade_url': 'https:/...</msg>
+<var>${json}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.265867" elapsed="0.000466"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${json}[${key}]</arg>
+<arg>${expected_value}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.266403" elapsed="0.000368"/>
+</kw>
+<arg>${response}</arg>
+<arg>job</arg>
+<arg>${CREATE_USER_JOB}</arg>
+<status status="PASS" start="2026-03-31T11:34:31.265633" elapsed="0.001179"/>
+</kw>
+<kw name="Response Body Should Contain Key" owner="keywords">
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>${key}</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.267149" elapsed="0.000470"/>
+</kw>
+<arg>${response}</arg>
+<arg>id</arg>
+<status status="PASS" start="2026-03-31T11:34:31.266946" elapsed="0.000714"/>
+</kw>
+<kw name="Response Body Should Contain Key" owner="keywords">
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>${key}</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.267960" elapsed="0.000335"/>
+</kw>
+<arg>${response}</arg>
+<arg>createdAt</arg>
+<status status="PASS" start="2026-03-31T11:34:31.267779" elapsed="0.000553"/>
+</kw>
+<doc>Verify that a new user can be created with name and job</doc>
+<status status="PASS" start="2026-03-31T11:34:31.012228" elapsed="0.256209"/>
+</test>
+<test id="s1-s1-t2" name="Get User Data Should Have Required Fields" line="22">
+<kw name="Get User By Id" owner="keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-03-31T11:34:31.472024" level="INFO">GET Request : url=https://reqres.in/api/users/2 
+ path_url=/api/users/2 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'reqres_876f5b3d42df4fdea303da8c1f3882b9'} 
+ body=None 
+ </msg>
+<msg time="2026-03-31T11:34:31.472142" level="INFO">GET Response : url=https://reqres.in/api/users/2 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 31 Mar 2026 06:04:31 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Etag': 'W/"2ee-Zr5oqRGXSANrBizT/MNHCB44AuQ"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Origin-Agent-Cluster': '?1', 'Ratelimit-Limit': '20', 'Ratelimit-Policy': '20;w=60', 'Ratelimit-Remaining': '17', 'Ratelimit-Reset': '45', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SsDBbql%2By0JlZS5C0bRG%2BltAEhpthdFLlGb5qzCHyMU%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1774937071"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=SsDBbql%2By0JlZS5C0bRG%2BltAEhpthdFLlGb5qzCHyMU%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1774937071"', 'Server': 'cloudflare', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Dns-Prefetch-Control': 'off', 'X-Download-Options': 'noopen', 'X-Frame-Options': 'DENY', 'X-Permitted-Cross-Domain-Policies': 'none', 'X-Powered-By': 'ReqRes.in - Deploy backends in 30 seconds', 'X-Ratelimit-Limit': '250', 'X-Ratelimit-Remaining': '244', 'X-Ratelimit-Reset': '1775001600', 'X-Reqres-Docs': 'https://reqres.in', 'X-Reqres-Message': 'This API is powered by ReqRes. Deploy your own backend in 30 seconds!', 'X-Reqres-Templates': 'https://app.reqres.in/templates', 'X-Reqres-Tip': 'Add real user auth to your app with magic codes - reqres.in/docs', 'X-Reqres-Trial': 'true', 'X-Reqres-Trial-Days-Remaining': '14', 'X-Reqres-Trial-Expires': '2026-04-14T06:02:08.462Z', 'X-Reqres-Upgrade': 'https://app.reqres.in/upgrade', 'X-Request-Id': '1a5c98d1-c6c3-f295-d620-d63fe930b7e8', 'X-Robots-Tag': 'noindex, nofollow', 'X-Xss-Protection': '0', 'cf-cache-status': 'BYPASS', 'Content-Encoding': 'gzip', 'CF-RAY': '9e4d2837696acb77-BLR'} 
+ body={"data":{"id":2,"email":"janet.weaver@reqres.in","first_name":"Janet","last_name":"Weaver","avatar":"https://reqres.in/img/faces/2-image.jpg"},"support":{"url":"https://benhowdle.im/first-cto-playbook?utm_source=reqres&amp;utm_medium=json&amp;utm_campaign=referral","text":"Become a better CTO. A playbook of painful stories and practical advice from a two-time startup CTO."},"_meta":{"powered_by":"ReqRes","docs_url":"https://app.reqres.in/documentation","upgrade_url":"https://app.reqres.in/upgrade","example_url":"https://app.reqres.in/examples/notes-app","variant":"v1_b","message":"Need more than fake data? Projects give you real CRUD + auth in minutes.","cta":{"label":"Get started","url":"https://app.reqres.in/upgrade"},"context":"legacy_success"}} 
+ </msg>
+<msg time="2026-03-31T11:34:31.472275" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>${USERS_ENDPOINT}/${id}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.269470" elapsed="0.202828"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-03-31T11:34:31.472359" elapsed="0.000035"/>
+</return>
+<msg time="2026-03-31T11:34:31.472502" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${USER_ID}</arg>
+<status status="PASS" start="2026-03-31T11:34:31.269225" elapsed="0.203295"/>
+</kw>
+<kw name="Response Status Should Be" owner="keywords">
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.473564" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.473057" elapsed="0.000557"/>
+</kw>
+<arg>${response}</arg>
+<arg>${STATUS_OK}</arg>
+<status status="PASS" start="2026-03-31T11:34:31.472760" elapsed="0.000898"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.474245" level="INFO">${data} = {'id': 2, 'email': 'janet.weaver@reqres.in', 'first_name': 'Janet', 'last_name': 'Weaver', 'avatar': 'https://reqres.in/img/faces/2-image.jpg'}</msg>
+<var>${data}</var>
+<arg>${response.json()}[data]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.473789" elapsed="0.000477"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${data}</arg>
+<arg>id</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.474378" elapsed="0.000115"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${data}</arg>
+<arg>email</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.474595" elapsed="0.000106"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${data}</arg>
+<arg>first_name</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.474799" elapsed="0.000103"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${data}</arg>
+<arg>last_name</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.474995" elapsed="0.000102"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${data}</arg>
+<arg>avatar</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.475191" elapsed="0.000104"/>
+</kw>
+<doc>Verify that user data contains id, email, first_name, last_name, avatar</doc>
+<status status="PASS" start="2026-03-31T11:34:31.268812" elapsed="0.206608"/>
+</test>
+<test id="s1-s1-t3" name="Get User With Invalid Id Should Return 404" line="33">
+<kw name="Get User By Id" owner="keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-03-31T11:34:31.670117" level="INFO">GET Request : url=https://reqres.in/api/users/9999 
+ path_url=/api/users/9999 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'reqres_876f5b3d42df4fdea303da8c1f3882b9'} 
+ body=None 
+ </msg>
+<msg time="2026-03-31T11:34:31.670234" level="INFO">GET Response : url=https://reqres.in/api/users/9999 
+ status=404, reason=Not Found 
+ headers={'Date': 'Tue, 31 Mar 2026 06:04:31 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '2', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Etag': 'W/"2-vyGp6PvFo4RvsFtPoIWeCReyIC8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Origin-Agent-Cluster': '?1', 'Ratelimit-Limit': '20', 'Ratelimit-Policy': '20;w=60', 'Ratelimit-Remaining': '18', 'Ratelimit-Reset': '45', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SsDBbql%2By0JlZS5C0bRG%2BltAEhpthdFLlGb5qzCHyMU%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1774937071"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=SsDBbql%2By0JlZS5C0bRG%2BltAEhpthdFLlGb5qzCHyMU%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1774937071"', 'Server': 'cloudflare', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Dns-Prefetch-Control': 'off', 'X-Download-Options': 'noopen', 'X-Frame-Options': 'DENY', 'X-Permitted-Cross-Domain-Policies': 'none', 'X-Powered-By': 'ReqRes.in - Deploy backends in 30 seconds', 'X-Ratelimit-Limit': '250', 'X-Ratelimit-Remaining': '243', 'X-Ratelimit-Reset': '1775001600', 'X-Reqres-Docs': 'https://reqres.in', 'X-Reqres-Message': 'This API is powered by ReqRes. Deploy your own backend in 30 seconds!', 'X-Reqres-Templates': 'https://app.reqres.in/templates', 'X-Reqres-Tip': 'Generate a complete backend from a description - app.reqres.in/dashboard', 'X-Reqres-Trial': 'true', 'X-Reqres-Trial-Days-Remaining': '14', 'X-Reqres-Trial-Expires': '2026-04-14T06:02:08.462Z', 'X-Reqres-Upgrade': 'https://app.reqres.in/upgrade', 'X-Request-Id': 'fbccbeb6-f039-93b5-8ce9-ff9f8e04b9f0', 'X-Robots-Tag': 'noindex, nofollow', 'X-Xss-Protection': '0', 'cf-cache-status': 'BYPASS', 'CF-RAY': '9e4d2838ab29cb77-BLR'} 
+ body={} 
+ </msg>
+<msg time="2026-03-31T11:34:31.670417" level="INFO">${response} = &lt;Response [404]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>${USERS_ENDPOINT}/${id}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.476379" elapsed="0.194058"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-03-31T11:34:31.670499" elapsed="0.000030"/>
+</return>
+<msg time="2026-03-31T11:34:31.670632" level="INFO">${response} = &lt;Response [404]&gt;</msg>
+<var>${response}</var>
+<arg>9999</arg>
+<status status="PASS" start="2026-03-31T11:34:31.476099" elapsed="0.194549"/>
+</kw>
+<kw name="Response Status Should Be" owner="keywords">
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.671798" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.671361" elapsed="0.000482"/>
+</kw>
+<arg>${response}</arg>
+<arg>${STATUS_NOT_FOUND}</arg>
+<status status="PASS" start="2026-03-31T11:34:31.671073" elapsed="0.000810"/>
+</kw>
+<doc>Verify that requesting a non-existent user returns 404</doc>
+<status status="PASS" start="2026-03-31T11:34:31.475658" elapsed="0.196338"/>
+</test>
+<test id="s1-s1-t4" name="Update User Should Reflect New Values" line="40">
+<kw name="Update User" owner="keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.673215" level="INFO">${body} = {'name': 'neo', 'job': 'the one'}</msg>
+<var>${body}</var>
+<arg>name=${name}</arg>
+<arg>job=${job}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.672879" elapsed="0.000360"/>
+</kw>
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2026-03-31T11:34:31.873614" level="INFO">PUT Request : url=https://reqres.in/api/users/2 
+ path_url=/api/users/2 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'reqres_876f5b3d42df4fdea303da8c1f3882b9', 'Content-Length': '33', 'Content-Type': 'application/json'} 
+ body=b'{"name": "neo", "job": "the one"}' 
+ </msg>
+<msg time="2026-03-31T11:34:31.873763" level="INFO">PUT Response : url=https://reqres.in/api/users/2 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 31 Mar 2026 06:04:31 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Etag': 'W/"1c2-txfW2tOei50tPcgt3jckMFsQPtk"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Origin-Agent-Cluster': '?1', 'Ratelimit-Limit': '20', 'Ratelimit-Policy': '20;w=60', 'Ratelimit-Remaining': '16', 'Ratelimit-Reset': '45', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SsDBbql%2By0JlZS5C0bRG%2BltAEhpthdFLlGb5qzCHyMU%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1774937071"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=SsDBbql%2By0JlZS5C0bRG%2BltAEhpthdFLlGb5qzCHyMU%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1774937071"', 'Server': 'cloudflare', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Dns-Prefetch-Control': 'off', 'X-Download-Options': 'noopen', 'X-Frame-Options': 'DENY', 'X-Permitted-Cross-Domain-Policies': 'none', 'X-Powered-By': 'ReqRes.in - Deploy backends in 30 seconds', 'X-Ratelimit-Limit': '250', 'X-Ratelimit-Remaining': '242', 'X-Ratelimit-Reset': '1775001600', 'X-Reqres-Docs': 'https://reqres.in', 'X-Reqres-Message': 'This API is powered by ReqRes. Deploy your own backend in 30 seconds!', 'X-Reqres-Templates': 'https://app.reqres.in/templates', 'X-Reqres-Tip': 'Test against your own data, not fixtures - app.reqres.in/dashboard', 'X-Reqres-Trial': 'true', 'X-Reqres-Trial-Days-Remaining': '14', 'X-Reqres-Trial-Expires': '2026-04-14T06:02:08.462Z', 'X-Reqres-Upgrade': 'https://app.reqres.in/upgrade', 'X-Request-Id': '031131fe-74b6-ea49-2a1b-0aceb4b1f570', 'X-Robots-Tag': 'noindex, nofollow', 'X-Xss-Protection': '0', 'cf-cache-status': 'DYNAMIC', 'Content-Encoding': 'gzip', 'CF-RAY': '9e4d2839ec82cb77-BLR'} 
+ body={"name":"neo","job":"the one","updatedAt":"2026-03-31T06:04:31.786Z","_meta":{"powered_by":"ReqRes","docs_url":"https://app.reqres.in/documentation","upgrade_url":"https://app.reqres.in/upgrade","example_url":"https://app.reqres.in/examples/notes-app","variant":"v1_b","message":"Need more than fake data? Projects give you real CRUD + auth in minutes.","cta":{"label":"Get started","url":"https://app.reqres.in/upgrade"},"context":"legacy_success"}} 
+ </msg>
+<msg time="2026-03-31T11:34:31.873960" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>${USERS_ENDPOINT}/${id}</arg>
+<arg>json=${body}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.673336" elapsed="0.200797"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-03-31T11:34:31.874227" elapsed="0.000052"/>
+</return>
+<msg time="2026-03-31T11:34:31.874436" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${USER_ID}</arg>
+<arg>neo</arg>
+<arg>the one</arg>
+<status status="PASS" start="2026-03-31T11:34:31.672608" elapsed="0.201854"/>
+</kw>
+<kw name="Response Status Should Be" owner="keywords">
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.875803" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.875140" elapsed="0.000721"/>
+</kw>
+<arg>${response}</arg>
+<arg>${STATUS_OK}</arg>
+<status status="PASS" start="2026-03-31T11:34:31.874753" elapsed="0.001170"/>
+</kw>
+<kw name="Response Body Value Should Be" owner="keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.877353" level="INFO">${json} = {'name': 'neo', 'job': 'the one', 'updatedAt': '2026-03-31T06:04:31.786Z', '_meta': {'powered_by': 'ReqRes', 'docs_url': 'https://app.reqres.in/documentation', 'upgrade_url': 'https://app.reqres.in/up...</msg>
+<var>${json}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.876525" elapsed="0.000868"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${json}[${key}]</arg>
+<arg>${expected_value}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.877530" elapsed="0.000340"/>
+</kw>
+<arg>${response}</arg>
+<arg>name</arg>
+<arg>neo</arg>
+<status status="PASS" start="2026-03-31T11:34:31.876169" elapsed="0.001759"/>
+</kw>
+<kw name="Response Body Value Should Be" owner="keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-31T11:34:31.879030" level="INFO">${json} = {'name': 'neo', 'job': 'the one', 'updatedAt': '2026-03-31T06:04:31.786Z', '_meta': {'powered_by': 'ReqRes', 'docs_url': 'https://app.reqres.in/documentation', 'upgrade_url': 'https://app.reqres.in/up...</msg>
+<var>${json}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.878467" elapsed="0.000589"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${json}[${key}]</arg>
+<arg>${expected_value}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-03-31T11:34:31.879153" elapsed="0.000270"/>
+</kw>
+<arg>${response}</arg>
+<arg>job</arg>
+<arg>the one</arg>
+<status status="PASS" start="2026-03-31T11:34:31.878167" elapsed="0.001307"/>
+</kw>
+<doc>Verify that updated name and job are reflected in the response</doc>
+<status status="PASS" start="2026-03-31T11:34:31.672201" elapsed="0.207415"/>
+</test>
+<status status="PASS" start="2026-03-31T11:34:30.926674" elapsed="0.953414"/>
+</suite>
+<status status="PASS" start="2026-03-31T11:34:30.906941" elapsed="0.973640"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="4" fail="0" skip="0">Tests</stat>
+<stat name="usersTest" id="s1-s1" pass="4" fail="0" skip="0">Tests.usersTest</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
